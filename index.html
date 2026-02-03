@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-radius: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            background: #fff;
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Validation States */
+        input.valid,
+        textarea.valid {
+            border-color: var(--success);
+            padding-right: 2.5rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2310b981'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 13l4 4L19 7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.25rem;
+        }
+
+        input.invalid,
+        textarea.invalid {
+            border-color: var(--error);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ef4444'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 18L18 6M6 6l12 12'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.25rem;
+        }
+
+        .error-message {
+            position: absolute;
+            bottom: -1.25rem;
+            left: 0;
+            font-size: 0.75rem;
+            color: var(--error);
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.2s;
+        }
+
+        .form-group.has-error .error-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            color: var(--success);
+            font-weight: 600;
+            margin-top: 1rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 500px) {
+            body {
+                padding: 0;
+                align-items: flex-start;
+            }
+
+            .container {
+                max-width: 100%;
+                min-height: 100vh;
+            }
+
+            .card {
+                border-radius: 0;
+                min-height: 100vh;
+                box-shadow: none;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>Contact Us</h1>
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <span class="error-message">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                    <span class="error-message">Please enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone (Optional)</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="How can we help you?" required></textarea>
+                    <span class="error-message">Message cannot be empty</span>
+                </div>
+
+                <button type="submit" id="submitBtn" disabled>
+                    <span>Send Message</span>
+                </button>
+            </form>
+            <div id="successMsg" class="success-message">
+                Message sent ✅
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const inputs = {
+            name: document.getElementById('name'),
+            email: document.getElementById('email'),
+            phone: document.getElementById('phone'),
+            message: document.getElementById('message')
+        };
+        const successMsg = document.getElementById('successMsg');
+
+        // Validation Rules
+        const validators = {
+            name: (val) => val.trim().length > 0,
+            email: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
+            phone: (val) => val.trim() === '' || /^[\d\s\-\+\(\)]{7,}$/.test(val), // Optional, or basic format
+            message: (val) => val.trim().length > 0
+        };
+
+        function validateField(input) {
+            const fieldName = input.id;
+            const isValid = validators[fieldName](input.value);
+            const formGroup = input.parentElement;
+
+            if (input.value.length > 0 || fieldName === 'phone') { // don't show error immediately on empty optional
+                if (fieldName !== 'phone' && input.value.trim() === '') {
+                    // handling empty required fields (touched case handled by input event)
+                    if (input.classList.contains('touched')) {
+                        updateFieldVisuals(input, false);
+                    } else {
+                        input.classList.remove('valid', 'invalid');
+                        formGroup.classList.remove('has-error');
+                    }
+                } else {
+                    updateFieldVisuals(input, isValid);
+                }
+            } else {
+                // Empty string case
+                input.classList.remove('valid', 'invalid');
+                formGroup.classList.remove('has-error');
+            }
+
+            // Special case logic for required fields that are empty but touched
+            if (input.value.trim() === '' && input.hasAttribute('required') && input.classList.contains('touched')) {
+                updateFieldVisuals(input, false);
+            }
+
+            checkFormValidity();
+        }
+
+        function updateFieldVisuals(input, isValid) {
+            const formGroup = input.parentElement;
+            if (isValid) {
+                input.classList.add('valid');
+                input.classList.remove('invalid');
+                formGroup.classList.remove('has-error');
+            } else {
+                input.classList.add('invalid');
+                input.classList.remove('valid');
+                formGroup.classList.add('has-error');
+            }
+        }
+
+        function checkFormValidity() {
+            const isNameValid = validators.name(inputs.name.value);
+            const isEmailValid = validators.email(inputs.email.value);
+            const isMessageValid = validators.message(inputs.message.value);
+            const isPhoneValid = validators.phone(inputs.phone.value);
+
+            if (isNameValid && isEmailValid && isMessageValid && isPhoneValid) {
+                submitBtn.removeAttribute('disabled');
+            } else {
+                submitBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Add listeners
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', () => {
+                input.classList.add('touched');
+                validateField(input);
+            });
+
+            input.addEventListener('blur', () => {
+                input.classList.add('touched');
+                validateField(input);
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate sending
+            const btnText = submitBtn.querySelector('span');
+            const originalText = btnText.innerText;
+
+            submitBtn.disabled = true;
+            btnText.innerText = "Sending...";
+
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+                form.reset();
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>
